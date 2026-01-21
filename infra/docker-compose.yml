@@ -1,0 +1,13 @@
+version: "3.9"
+
+services:
+  mori:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      # Extend with real provider keys as needed.
+      - LOG_LEVEL=info
+    restart: unless-stopped
